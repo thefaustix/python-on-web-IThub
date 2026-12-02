@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="hero">
+    <p class="eyebrow">ТВОЯ МУЗЫКА · ТВОЯ КОЛЛЕКЦИЯ</p>
+    <h1>Любимые альбомы<br>в одном месте</h1>
+    <p class="intro">Сохраняй любимых исполнителей, собирай свою музыкальную коллекцию и возвращайся к ней в любой момент</p>
+    {% if session.get('user_id') %}
+        <a class="button" href="{{ url_for('collection') }}">Открыть коллекцию</a>
+    {% else %}
+        <a class="button" href="{{ url_for('register') }}">Создать аккаунт</a>
+        <a class="secondary" href="{{ url_for('login') }}">Уже есть аккаунт?</a>
+    {% endif %}
+</section>
+<div class="features">
+    <section><h2>01 / Собирай</h2><p>Добавляй названия альбомов, исполнителей и жанры</p></section>
+    <section><h2>02 / Храни</h2><p>Все записи сохраняются в базе данных</p></section>
+    <section><h2>03 / Возвращайся</h2><p>Твоя коллекция доступна после входа в аккаунт</p></section>
+</div>
+{% endblock %}

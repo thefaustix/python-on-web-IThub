@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block body %}
+<p class="eyebrow">ЛИЧНАЯ МЕДИАТЕКА</p>
+<h1>{{ the_title }}</h1>
+<p>Привет, {{ session['username'] }}! Альбомов в коллекции: {{ albums | length }}.</p>
+<section class="panel">
+    <h2>Добавить альбом</h2>
+    <form method="POST" action="{{ url_for('add_album') }}" class="album-form">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+        <div class="fields"><label for="artist">Исполнитель</label><input id="artist" name="artist" placeholder="Metallica" maxlength="100" required></div>
+        <div class="fields"><label for="title">Альбом</label><input id="title" name="title" placeholder="Master of Puppets" maxlength="100" required></div>
+        <div class="fields"><label for="genre">Жанр</label><input id="genre" name="genre" placeholder="Thrash metal" maxlength="100" required></div>
+        <button type="submit">Добавить</button>
+    </form>
+</section>
+<section class="panel">
+    <h2>Мои альбомы</h2>
+    {% if albums %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Исполнитель</th><th>Альбом</th><th>Жанр</th><th>Действие</th></tr></thead>
+                <tbody>
+                    {% for album in albums %}
+                    <tr>
+                        <td>{{ album[1] }}</td><td>{{ album[2] }}</td><td>{{ album[3] }}</td>
+                        <td><form method="POST" action="{{ url_for('delete_album', album_id=album[0]) }}">
+                            <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+                            <button type="submit" class="delete-button">Удалить</button>
+                        </form></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Здесь пока пусто. Добавь свой первый альбом!</p>
+    {% endif %}
+</section>
+{% endblock %}

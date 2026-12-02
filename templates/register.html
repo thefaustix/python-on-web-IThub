@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="auth-panel">
+    <p class="eyebrow">НОВЫЙ АККАУНТ</p>
+    <h1>{{ the_title }}</h1>
+    <p>Создай свою личную музыкальную коллекцию.</p>
+    <form method="POST" action="{{ url_for('register') }}" class="fields">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+        <label for="username">Логин</label>
+        <input id="username" name="username" type="text" minlength="3" maxlength="50" autocomplete="username" required>
+        <label for="password">Пароль (от 8 символов)</label>
+        <input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <label for="confirm">Повтори пароль</label>
+        <input id="confirm" name="confirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p class="auth-note">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+</section>
+{% endblock %}

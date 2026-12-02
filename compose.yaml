@@ -1,0 +1,37 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: music_user
+      DB_PASSWORD: music_demo_password
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_demo_password
+      MYSQL_DATABASE: music_library
+      MYSQL_USER: music_user
+      MYSQL_PASSWORD: music_demo_password
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysql -h 127.0.0.1 -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" -e "SELECT 1 FROM albums LIMIT 1"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  mysql_data:

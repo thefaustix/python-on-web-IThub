@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="auth-panel">
+    <p class="eyebrow">С ВОЗВРАЩЕНИЕМ</p>
+    <h1>{{ the_title }}</h1>
+    <p>Войди, чтобы открыть свою коллекцию.</p>
+    <form method="POST" action="{{ url_for('login') }}" class="fields">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+        <label for="username">Логин</label>
+        <input id="username" name="username" type="text" maxlength="50" autocomplete="username" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+    </form>
+    <p class="auth-note">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

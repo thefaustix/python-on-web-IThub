@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS music_library
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE music_library;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS albums (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    artist VARCHAR(100) NOT NULL,
+    title VARCHAR(100) NOT NULL,
+    genre VARCHAR(100) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
